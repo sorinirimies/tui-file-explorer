@@ -30,7 +30,7 @@ export const APP = {
     bundle_id: "io.github.sorinirimies.tui-file-explorer"
     maintainer: "Sorin Irimies <sorinirimies@gmail.com>"
     homepage: "https://github.com/sorinirimies/tui-file-explorer"
-    license: "MIT"
+    license: "MIT OR Apache-2.0"
     categories: [System FileTools FileManager]
 }
 
