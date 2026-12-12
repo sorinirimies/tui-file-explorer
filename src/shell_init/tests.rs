@@ -102,6 +102,20 @@ fn snippet_bash_contains_function_body() {
     );
 }
 
+/// zsh runs `< <(...)` in the background, which stops the TUI before it draws.
+#[test]
+fn snippet_bash_zsh_does_not_use_process_substitution() {
+    let s = snippet(Shell::Zsh);
+    assert!(
+        !s.contains("<("),
+        "wrapper must not use process substitution"
+    );
+    assert!(
+        s.contains("mktemp"),
+        "wrapper should capture output in a temp file"
+    );
+}
+
 #[test]
 fn snippet_zsh_identical_to_bash() {
     assert_eq!(snippet(Shell::Zsh), snippet(Shell::Bash));

@@ -198,16 +198,21 @@ pub const SOURCE_DIRECTIVE_PREFIX: &str = "source:";
 
 /// bash / zsh: loop over every output line. Lines beginning with
 /// `source:` are sourced in the current shell; any other non-empty line is
-/// treated as a `cd` target.
+/// treated as a `cd` target. The TUI output goes through a temp file, not a
+/// `< <(...)` process substitution: zsh runs that in the background, which
+/// stops the TUI (SIGTTIN/SIGTTOU) so it never appears.
 const BASH: &str = r#"{{SENTINEL}}
 tfe() {
-    local line
+    local line out
+    out=$(mktemp) || return
+    command tfe "$@" > "$out"
     while IFS= read -r line; do
         case "$line" in
             source:*) source "${line#source:}" ;;
             ?*)       cd "$line" ;;
         esac
-    done < <(command tfe "$@")
+    done < "$out"
+    rm -f "$out"
 }
 "#;
 

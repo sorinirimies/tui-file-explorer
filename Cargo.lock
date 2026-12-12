@@ -1974,9 +1974,9 @@ dependencies = [
 
 [[package]]
 name = "ratatui-image"
-version = "11.1.0"
+version = "12.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9593d10c61ec2007f429d1fafc4f4a19fecdbae4d06b531a2d505227fb82f5ea"
+checksum = "0be0d5b279af3c6d1b269feeaa9a8faddb36a85944c6881b0b509a103e6953d7"
 dependencies = [
  "base64-simd",
  "flate2",
@@ -2729,7 +2729,7 @@ dependencies = [
  "trash",
  "tui-nuances",
  "tui-slider",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
  "zip",
 ]
 
@@ -2744,11 +2744,12 @@ dependencies = [
 
 [[package]]
 name = "tui-slider"
-version = "0.3.4"
+version = "0.4.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fa5a6ee84447b4cd5ed3fc49380fc9622a099f27a6a72ae918e4472d1f7e0c64"
+checksum = "66425298af4a304944a4e0d3f3f339896b3ab43fad6a54cb6bf363891588c046"
 dependencies = [
  "ratatui",
+ "tui-nuances",
  "unicode-width",
 ]
 
