@@ -2711,6 +2711,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "tui-dialogs"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "99368d79fd291966b9b72ed8078857f4a37e739711c83648c20abff7c36a29e2"
+dependencies = [
+ "ratatui",
+ "unicode-width",
+]
+
+[[package]]
 name = "tui-file-explorer"
 version = "4.0.12"
 dependencies = [
@@ -2727,6 +2737,7 @@ dependencies = [
  "tempfile",
  "toml",
  "trash",
+ "tui-dialogs",
  "tui-nuances",
  "tui-slider",
  "windows-sys 0.101.0",
