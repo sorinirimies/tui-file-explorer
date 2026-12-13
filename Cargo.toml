@@ -1,6 +1,6 @@
 [package]
 name         = "tui-file-explorer"
-version      = "4.0.12"
+version      = "4.0.13"
 edition      = "2024"
 rust-version = "1.90"
 authors      = ["Sorin Irimies <sorinirimies@gmail.com>"]

@@ -4,6 +4,16 @@ All notable changes to this project are documented here. It is generated from
 [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org) — do not edit it by hand.
 
+## [4.0.13](https://github.com/sorinirimies/tui-file-explorer/compare/v4.0.12...v4.0.13) — 2026-12-13
+
+### ♻️ Refactor
+
+- **ui:** Render confirm modals with the tui-dialogs crate ([`a1cf24e`](https://github.com/sorinirimies/tui-file-explorer/commit/a1cf24e1429885d7fbc8a40f7ca8e9c4dcd4b92c))
+
+### 🔧 Chores
+
+- **license:** Dual license under MIT OR Apache-2.0 ([`4d141e4`](https://github.com/sorinirimies/tui-file-explorer/commit/4d141e497c8116c782d5722a187430ffbe3e2151))
+
 ## [4.0.12](https://github.com/sorinirimies/tui-file-explorer/compare/v4.0.11...v4.0.12) — 2026-12-12
 
 ### 🐛 Bug fixes
