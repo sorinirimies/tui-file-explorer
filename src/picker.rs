@@ -346,7 +346,7 @@ pub fn render_picker(frame: &mut Frame, area: Rect, picker: &Picker, theme: &The
         .borders(Borders::ALL)
         .border_type(BorderType::Double)
         .border_style(Style::default().fg(theme.accent))
-        .style(Style::default().bg(crate::ui::popup_bg(theme)));
+        .style(Style::default().bg(popup_bg(theme)));
     let inner = block.inner(rect);
     frame.render_widget(block, rect);
     if inner.height < 2 {
@@ -437,3 +437,13 @@ pub fn render_picker(frame: &mut Frame, area: Rect, picker: &Picker, theme: &The
 
 #[cfg(test)]
 mod tests;
+
+/// Solid popup background: never the terminal's own colour, so the screen
+/// behind the picker cannot show through a translucent terminal.
+fn popup_bg(theme: &Theme) -> ratatui::style::Color {
+    use ratatui::style::Color;
+    [theme.bg, theme.sel_bg]
+        .into_iter()
+        .find(|c| *c != Color::Reset)
+        .unwrap_or(Color::Rgb(0x1e, 0x1e, 0x2e))
+}
