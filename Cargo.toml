@@ -65,7 +65,7 @@ toml          = { version = "1.2.3", default-features = false, features = ["pars
 zip           = { version = "9", default-features = false, features = ["deflate"], optional = true }
 tar           = { version = "0.4.46", default-features = false, optional = true }
 flate2        = { version = "1.1.11", optional = true }
-tui-dialogs = "0.1.2"
+tui-dialogs = "0.3"
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
