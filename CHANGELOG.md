@@ -4,6 +4,12 @@ All notable changes to this project are documented here. It is generated from
 [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org) — do not edit it by hand.
 
+## [4.0.16](https://github.com/sorinirimies/tui-file-explorer/compare/v4.0.15...v4.0.16) — 2026-12-14
+
+### 📦 Dependencies
+
+- Tui-dialogs 0.3 ([`d577b24`](https://github.com/sorinirimies/tui-file-explorer/commit/d577b245fa26c98cebbf8baa6927aa36af913b7e))
+
 ## [4.0.15](https://github.com/sorinirimies/tui-file-explorer/compare/v4.0.14...v4.0.15) — 2026-12-14
 
 ### 🐛 Bug fixes
