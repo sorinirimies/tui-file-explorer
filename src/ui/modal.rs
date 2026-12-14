@@ -26,7 +26,8 @@ pub fn render_modal_for(
     let dialog_theme = DialogTheme::default()
         .accent(theme.brand)
         .foreground(theme.fg)
-        .muted(theme.dim);
+        .muted(theme.dim)
+        .background(super::popup_bg(theme));
     let key = |k: &'static str| {
         Span::styled(
             k,

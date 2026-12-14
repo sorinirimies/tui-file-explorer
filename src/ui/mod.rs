@@ -25,6 +25,21 @@ use crate::inline_editor::render_inline_editor;
 use crate::preview::render_preview;
 use tui_slider::{Slider, SliderOrientation, SliderState, style::SliderStyle};
 
+// ── Popup background ──────────────────────────────────────────────────────────
+
+/// Solid background for popups (modals, snackbar, progress, picker).
+///
+/// Themes that keep the terminal's own background (`Color::Reset`) would let
+/// the screen behind a popup show through, especially in a translucent
+/// terminal. Popups therefore always get a real colour: the theme's
+/// background, else its selection background, else a dark fallback.
+pub(crate) fn popup_bg(theme: &Theme) -> Color {
+    [theme.bg, theme.sel_bg]
+        .into_iter()
+        .find(|c| *c != Color::Reset)
+        .unwrap_or(Color::Rgb(0x1e, 0x1e, 0x2e))
+}
+
 // ── Styled-span helpers ───────────────────────────────────────────────────────
 
 /// Create a bold-accent styled span for key-binding labels.

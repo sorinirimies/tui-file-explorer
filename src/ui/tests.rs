@@ -732,3 +732,39 @@ fn panels_survive_tiny_areas() {
     })
     .unwrap();
 }
+
+// ── Popups are never see-through ──────────────────────────────────────────
+
+#[test]
+fn popup_bg_is_never_reset() {
+    let theme = Theme {
+        bg: Color::Reset,
+        sel_bg: Color::Reset,
+        ..Theme::default()
+    };
+    assert_ne!(popup_bg(&theme), Color::Reset);
+}
+
+#[test]
+fn modal_has_solid_background_on_a_reset_theme() {
+    let theme = Theme {
+        bg: Color::Reset,
+        sel_bg: Color::Reset,
+        ..Theme::default()
+    };
+    let modal = crate::Modal::Delete {
+        path: std::path::PathBuf::from("notes.txt"),
+    };
+    let backend = ratatui::backend::TestBackend::new(80, 24);
+    let mut terminal = ratatui::Terminal::new(backend).unwrap();
+    terminal
+        .draw(|f| render_modal_for(f, f.area(), &modal, &theme, false))
+        .unwrap();
+    let buf = terminal.backend().buffer();
+    // The centre of the screen lies inside the modal box.
+    assert_ne!(
+        buf[(40, 12)].bg,
+        Color::Reset,
+        "modal body shows the terminal through"
+    );
+}

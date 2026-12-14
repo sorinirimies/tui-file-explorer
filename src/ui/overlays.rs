@@ -94,7 +94,8 @@ pub fn render_snackbar(frame: &mut Frame, area: Rect, snackbar: &Snackbar, theme
             .borders(Borders::ALL)
             .border_type(BorderType::Rounded)
             .border_style(Style::default().fg(border_color)),
-    );
+    )
+    .style(Style::default().bg(popup_bg(theme)));
     frame.render_widget(paragraph, snackbar_area);
 }
 
@@ -129,7 +130,8 @@ pub fn render_copy_progress(frame: &mut Frame, area: Rect, progress: &CopyProgre
         ))
         .borders(Borders::ALL)
         .border_type(BorderType::Rounded)
-        .border_style(Style::default().fg(theme.accent));
+        .border_style(Style::default().fg(theme.accent))
+        .style(Style::default().bg(popup_bg(theme)));
     frame.render_widget(outer, popup_area);
 
     // Inner layout: progress bar (3 rows) + current-item label (1 row).

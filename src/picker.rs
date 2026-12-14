@@ -346,7 +346,7 @@ pub fn render_picker(frame: &mut Frame, area: Rect, picker: &Picker, theme: &The
         .borders(Borders::ALL)
         .border_type(BorderType::Double)
         .border_style(Style::default().fg(theme.accent))
-        .style(Style::default().bg(theme.bg));
+        .style(Style::default().bg(crate::ui::popup_bg(theme)));
     let inner = block.inner(rect);
     frame.render_widget(block, rect);
     if inner.height < 2 {
