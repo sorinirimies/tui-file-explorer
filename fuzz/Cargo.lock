@@ -1605,7 +1605,7 @@ dependencies = [
 
 [[package]]
 name = "tui-file-explorer"
-version = "4.0.16"
+version = "4.0.17"
 dependencies = [
  "crossterm",
  "flate2",
