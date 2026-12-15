@@ -63,7 +63,7 @@ ratatui-image = { version = "12.0", default-features = false, features = ["cross
 trash         = { version = "5.4.2", optional = true }
 toml          = { version = "1.2.3", default-features = false, features = ["parse", "serde"], optional = true }
 zip           = { version = "9", default-features = false, features = ["deflate"], optional = true }
-tar           = { version = "0.4.46", default-features = false, optional = true }
+tar           = { version = "0.4.47", default-features = false, optional = true }
 flate2        = { version = "1.1.11", optional = true }
 tui-dialogs = "0.3"
 
