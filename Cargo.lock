@@ -2693,9 +2693,9 @@ dependencies = [
 
 [[package]]
 name = "tui-dialogs"
-version = "0.3.1"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "36ee8d60c74e2ac486bc41ce895dd01b50dc48f872973356345e64cad34302f5"
+checksum = "173b269457096a29bb9792bc0ca2e8c9c924d6e4d78ba6de0463e825d1f58571"
 dependencies = [
  "ratatui",
  "unicode-width",
