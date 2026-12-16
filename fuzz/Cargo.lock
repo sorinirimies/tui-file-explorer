@@ -1595,9 +1595,9 @@ checksum = "9e1c906769ad99c88eaa54e728060edef082f8e358ff32030cb7c7d315e81109"
 
 [[package]]
 name = "tui-dialogs"
-version = "0.3.1"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "36ee8d60c74e2ac486bc41ce895dd01b50dc48f872973356345e64cad34302f5"
+checksum = "173b269457096a29bb9792bc0ca2e8c9c924d6e4d78ba6de0463e825d1f58571"
 dependencies = [
  "ratatui",
  "unicode-width",
@@ -1605,7 +1605,7 @@ dependencies = [
 
 [[package]]
 name = "tui-file-explorer"
-version = "4.0.18"
+version = "4.0.19"
 dependencies = [
  "crossterm",
  "flate2",
