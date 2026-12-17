@@ -416,7 +416,7 @@ Typical source-to-destination copy:
 - `Esc` clears active search before dismissing explorer.
 - Extension filters dim non-matching files while leaving directories navigable.
 - `s` cycles `Name → Size ↓ → Extension`.
-- Directories remain grouped before files.
+- Directories remain grouped before files. Name sorting is case-insensitive and stable for equal names; lowercase sort keys are cached during each directory load.
 
 ### Preview and editors
 

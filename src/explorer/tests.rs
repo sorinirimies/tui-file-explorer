@@ -559,6 +559,129 @@ fn sort_extension_groups_by_ext() {
     assert!(rs_last < toml_first, "rs group must precede toml group");
 }
 
+/// Deterministic listing including names a case-insensitive OS cannot create together.
+#[derive(Debug)]
+struct SortFixtureFs(Vec<FsEntry>);
+
+impl crate::FileSystem for SortFixtureFs {
+    fn read_dir(&self, _: &Path) -> io::Result<Vec<FsEntry>> {
+        Ok(self.0.clone())
+    }
+    fn create_dir_all(&self, _: &Path) -> io::Result<()> {
+        unreachable!()
+    }
+    fn create_file(&self, _: &Path) -> io::Result<()> {
+        unreachable!()
+    }
+    fn rename(&self, _: &Path, _: &Path) -> io::Result<()> {
+        unreachable!()
+    }
+    fn copy_file(&self, _: &Path, _: &Path) -> io::Result<()> {
+        unreachable!()
+    }
+    fn copy_dir(&self, _: &Path, _: &Path) -> io::Result<()> {
+        unreachable!()
+    }
+    fn remove_file(&self, _: &Path) -> io::Result<()> {
+        unreachable!()
+    }
+    fn remove_dir_all(&self, _: &Path) -> io::Result<()> {
+        unreachable!()
+    }
+    fn exists(&self, _: &Path) -> bool {
+        unreachable!()
+    }
+    fn is_dir(&self, _: &Path) -> bool {
+        unreachable!()
+    }
+    fn disk_usage(&self, _: &Path) -> Option<DiskUsage> {
+        unreachable!()
+    }
+    fn dir_size(&self, _: &Path) -> (u64, bool) {
+        unreachable!()
+    }
+}
+
+#[test]
+fn cached_sort_preserves_lowercase_ties_and_directory_groups() {
+    let input = [
+        ("Éclair", true, ""),
+        ("Zoo.txt", false, "txt"),
+        ("éclair", true, ""),
+        ("ALPHA.rs", false, "rs"),
+        ("alpha.rs", false, "rs"),
+        ("Alpha.txt", false, "txt"),
+        ("Beta", true, ""),
+        ("Zeta.rs", false, "rs"),
+    ];
+    let entries = input
+        .into_iter()
+        .enumerate()
+        .map(|(i, (name, is_dir, extension))| FsEntry {
+            name: name.into(),
+            path: PathBuf::from(i.to_string()),
+            is_dir,
+            size: Some(i as u64),
+            item_count: None,
+            extension: extension.into(),
+        })
+        .collect();
+    let fs = SortFixtureFs(entries);
+    for (mode, expected) in [
+        (
+            SortMode::Name,
+            vec![
+                "Beta",
+                "Éclair",
+                "éclair",
+                "ALPHA.rs",
+                "alpha.rs",
+                "Alpha.txt",
+                "Zeta.rs",
+                "Zoo.txt",
+            ],
+        ),
+        (
+            SortMode::Extension,
+            vec![
+                "Beta",
+                "Éclair",
+                "éclair",
+                "ALPHA.rs",
+                "alpha.rs",
+                "Zeta.rs",
+                "Alpha.txt",
+                "Zoo.txt",
+            ],
+        ),
+        (
+            SortMode::SizeDesc,
+            vec![
+                "Beta",
+                "Éclair",
+                "éclair",
+                "Zeta.rs",
+                "Alpha.txt",
+                "alpha.rs",
+                "ALPHA.rs",
+                "Zoo.txt",
+            ],
+        ),
+    ] {
+        let sorted = try_load_entries(&fs, Path::new("/"), true, &[], mode, "").unwrap();
+        assert_eq!(
+            sorted.iter().map(|e| e.name.as_str()).collect::<Vec<_>>(),
+            expected
+        );
+    }
+    let empty = SortFixtureFs(vec![]);
+    assert!(
+        try_load_entries(&empty, Path::new("/"), true, &[], SortMode::Name, "")
+            .unwrap()
+            .is_empty()
+    );
+}
+
 #[test]
 fn builder_sort_mode_applied() {
     let tmp = temp_dir_with_files();

@@ -76,11 +76,11 @@ pub(crate) fn try_load_entries(
 
     // Sort each group according to the active mode.
     // Directories always sort alphabetically among themselves.
-    dirs.sort_by_key(|a| a.name.to_lowercase());
+    dirs.sort_by_cached_key(|a| a.name.to_lowercase());
 
     match sort_mode {
         SortMode::Name => {
-            files.sort_by_key(|a| a.name.to_lowercase());
+            files.sort_by_cached_key(|a| a.name.to_lowercase());
         }
         SortMode::SizeDesc => {
             // Largest first; treat missing size as 0.
@@ -88,11 +88,7 @@ pub(crate) fn try_load_entries(
         }
         SortMode::Extension => {
             // By extension first, then by name within each extension group.
-            files.sort_by(|a, b| {
-                a.extension
-                    .cmp(&b.extension)
-                    .then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase()))
-            });
+            files.sort_by_cached_key(|a| (a.extension.clone(), a.name.to_lowercase()));
         }
     }
 
