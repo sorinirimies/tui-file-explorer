@@ -4,6 +4,12 @@ All notable changes to this project are documented here. It is generated from
 [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org) — do not edit it by hand.
 
+## [4.0.20](https://github.com/sorinirimies/tui-file-explorer/compare/v4.0.19...v4.0.20) — 2026-12-17
+
+### ⚡ Performance
+
+- Cache directory sort keys ([`06fce2a`](https://github.com/sorinirimies/tui-file-explorer/commit/06fce2a760ef50172741c7419f5b19cb9b760204))
+
 ## [4.0.19](https://github.com/sorinirimies/tui-file-explorer/compare/v4.0.18...v4.0.19) — 2026-12-16
 
 ### 📦 Dependencies
