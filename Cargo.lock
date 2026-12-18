@@ -2736,9 +2736,9 @@ dependencies = [
 
 [[package]]
 name = "tui-slider"
-version = "0.4.10"
+version = "0.4.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "66425298af4a304944a4e0d3f3f339896b3ab43fad6a54cb6bf363891588c046"
+checksum = "c4a382ae0c99e336e6f3e34370557576a679b31a3a5873ceb269d679d71dcb60"
 dependencies = [
  "ratatui",
  "tui-nuances",
@@ -3355,9 +3355,9 @@ dependencies = [
 
 [[package]]
 name = "zip"
-version = "9.9.0"
+version = "9.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "07db37dec4a7c468df4723fba4cadb4822d1d0f10dbea367100b6a6881b2a9c9"
+checksum = "9fffaf455379727f22cc7e9c3cbb53957829e61d7d92d8462d626e7f9114d304"
 dependencies = [
  "constant_time_eq",
  "crc32fast",
@@ -3368,7 +3368,7 @@ dependencies = [
  "memchr",
  "nix 0.32.0",
  "typed-path",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
  "zeroize",
  "zopfli",
 ]
