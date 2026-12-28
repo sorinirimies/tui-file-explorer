@@ -2731,7 +2731,7 @@ dependencies = [
 
 [[package]]
 name = "tui-file-explorer"
-version = "4.0.21"
+version = "4.0.22"
 dependencies = [
  "clap",
  "crossterm",
