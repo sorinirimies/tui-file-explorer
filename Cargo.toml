@@ -64,7 +64,7 @@ trash         = { version = "5.4.2", optional = true }
 toml          = { version = "1.2.3", default-features = false, features = ["parse", "serde"], optional = true }
 zip           = { version = "9", default-features = false, features = ["deflate"], optional = true }
 tar           = { version = "0.4.47", default-features = false, optional = true }
-flate2        = { version = "1.1.11", optional = true }
+flate2        = { version = "1.2.0", optional = true }
 tui-dialogs = "0.4"
 
 [target.'cfg(unix)'.dependencies]
